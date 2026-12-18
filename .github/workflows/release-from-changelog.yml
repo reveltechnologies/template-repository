@@ -120,6 +120,23 @@ jobs:
                       create_cmd.append("--prerelease")
                   subprocess.run(create_cmd, check=True)
 
+          # 2. Delete GitHub Releases and tags removed from CHANGELOG.md
+          active_tags = set()
+          for ver, _ in sections:
+              active_tags.add(f"v{ver}")
+              active_tags.add(ver)
+
+          for old_tag in existing_tags:
+              if old_tag not in active_tags:
+                  print(f"Deleting removed release and tag: {old_tag}")
+                  try:
+                      subprocess.run(
+                          ["gh", "release", "delete", old_tag, "--repo", repo, "--cleanup-tag", "--yes"],
+                          check=True
+                      )
+                  except subprocess.CalledProcessError as e:
+                      print(f"Warning: could not delete release/tag {old_tag} (may be restricted by repository settings): {e}")
+
           # Update SECURITY.md to support latest major version
           if stable_majors and os.path.exists("SECURITY.md"):
               latest_major = max(stable_majors)
