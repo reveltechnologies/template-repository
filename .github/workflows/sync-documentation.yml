@@ -2,6 +2,21 @@ name: Sync Documentation & Metadata
 
 on:
   push:
+    paths:
+      - 'config.yaml'
+      - 'update.json'
+      - 'CHANGELOG.md'
+      - 'README.md'
+      - 'SECURITY.md'
+      - 'LICENSE*'
+      - 'CONTRIBUTING.md'
+      - 'CODE_OF_CONDUCT.md'
+      - 'banner.png'
+      - 'docs/**'
+      - '.github/workflows/**'
+      - '.github/ISSUE_TEMPLATE/**'
+      - '.github/pull_request_template.md'
+      - '.github/dependabot.yml'
   workflow_dispatch:
     inputs:
       source_branch:
